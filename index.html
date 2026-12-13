@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isotope Client</title>
+<meta name="description" content="Isotope Client is a private, invite-only launcher and client for Minecraft: Java Edition, focused on performance and an in-game phone for messaging friends.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI0IiBmaWxsPSIjMUYxRTIzIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0REQzg0IiBzdHJva2Utd2lkdGg9IjMiPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIvPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNjQgNjQpIi8+PGVsbGlwc2UgY3g9IjY0IiBjeT0iNjQiIHJ4PSI0NiIgcnk9IjE3IiB0cmFuc2Zvcm09InJvdGF0ZSgtNjAgNjQgNjQpIi8+PC9nPjxwYXRoIGQ9Ik02NCA1MGwxMiA3LTEyIDctMTItN3oiIGZpbGw9IiM4MEZGQUEiLz48cGF0aCBkPSJNNTIgNTdsMTIgN3YxNGwtMTItN3oiIGZpbGw9IiMyMkI4NjYiLz48cGF0aCBkPSJNNzYgNTdsLTEyIDd2MTRsMTItN3oiIGZpbGw9IiMxMzdENDMiLz48ZyBmaWxsPSIjRDRGRkU2Ij48cmVjdCB4PSIxMDYiIHk9IjYwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9Ijk5IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9IjIxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PC9nPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#16151A;--panel:#1F1E23;--line:#2C2B32;--green:#3DDC84;--mint:#D4FFE6;--text:#ECECEF;--muted:#A3A2AB}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;background-position:center top}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;gap:12px;padding:24px 0}
+  header img{width:36px;height:36px;border-radius:8px}
+  header b{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:.2px}
+  .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:56px 0 72px}
+  .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);padding:4px 10px;border-radius:999px}
+  h1{font:700 clamp(40px,6vw,64px)/1.05 'Space Grotesk',sans-serif;margin:16px 0}
+  h1 span{color:var(--green)}
+  .lead{color:var(--muted);font-size:18px;max-width:34em}
+  .hero-art{justify-self:center;position:relative}
+  .hero-art img{width:min(300px,70vw);border-radius:36px;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(61,220,132,.18)}
+  h2{font:700 28px 'Space Grotesk',sans-serif;margin:0 0 20px}
+  section{padding:40px 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card .ico{width:14px;height:14px;background:var(--green);box-shadow:6px 6px 0 var(--mint);margin-bottom:16px}
+  .card h3{font:600 18px 'Space Grotesk',sans-serif;margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  ul.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ul.checks li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 48px;position:relative;color:var(--muted)}
+  ul.checks li b{color:var(--text)}
+  ul.checks li::before{content:"";position:absolute;left:18px;top:22px;width:12px;height:12px;background:var(--green)}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;color:var(--muted);font-size:13px}
+  footer b{color:var(--text)}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.hero-art{order:-1}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI0IiBmaWxsPSIjMUYxRTIzIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0REQzg0IiBzdHJva2Utd2lkdGg9IjMiPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIvPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNjQgNjQpIi8+PGVsbGlwc2UgY3g9IjY0IiBjeT0iNjQiIHJ4PSI0NiIgcnk9IjE3IiB0cmFuc2Zvcm09InJvdGF0ZSgtNjAgNjQgNjQpIi8+PC9nPjxwYXRoIGQ9Ik02NCA1MGwxMiA3LTEyIDctMTItN3oiIGZpbGw9IiM4MEZGQUEiLz48cGF0aCBkPSJNNTIgNTdsMTIgN3YxNGwtMTItN3oiIGZpbGw9IiMyMkI4NjYiLz48cGF0aCBkPSJNNzYgNTdsLTEyIDd2MTRsMTItN3oiIGZpbGw9IiMxMzdENDMiLz48ZyBmaWxsPSIjRDRGRkU2Ij48cmVjdCB4PSIxMDYiIHk9IjYwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9Ijk5IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9IjIxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PC9nPjwvc3ZnPg==" alt=""><b>Isotope Client</b></header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">Private &middot; invite only</span>
+      <h1>Smooth frames.<br><span>Friends in your pocket.</span></h1>
+      <p class="lead">Isotope is a launcher and client for Minecraft: Java Edition, made for a small group of friends. It focuses on better performance and an in-game phone for messaging, from 1.8.9 up to the latest release.</p>
+    </div>
+    <div class="hero-art"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI0IiBmaWxsPSIjMUYxRTIzIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0REQzg0IiBzdHJva2Utd2lkdGg9IjMiPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIvPjxlbGxpcHNlIGN4PSI2NCIgY3k9IjY0IiByeD0iNDYiIHJ5PSIxNyIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgNjQgNjQpIi8+PGVsbGlwc2UgY3g9IjY0IiBjeT0iNjQiIHJ4PSI0NiIgcnk9IjE3IiB0cmFuc2Zvcm09InJvdGF0ZSgtNjAgNjQgNjQpIi8+PC9nPjxwYXRoIGQ9Ik02NCA1MGwxMiA3LTEyIDctMTItN3oiIGZpbGw9IiM4MEZGQUEiLz48cGF0aCBkPSJNNTIgNTdsMTIgN3YxNGwtMTItN3oiIGZpbGw9IiMyMkI4NjYiLz48cGF0aCBkPSJNNzYgNTdsLTEyIDd2MTRsMTItN3oiIGZpbGw9IiMxMzdENDMiLz48ZyBmaWxsPSIjRDRGRkU2Ij48cmVjdCB4PSIxMDYiIHk9IjYwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9Ijk5IiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iODMiIHk9IjIxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PC9nPjwvc3ZnPg==" alt="Isotope logo: a green atom with a voxel cube in the middle"></div>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><div class="ico"></div><h3>Performance</h3><p>Tuned settings and optimization mods so the game runs at higher, steadier FPS on everyday PCs.</p></div>
+      <div class="card"><div class="ico"></div><h3>In-game phone</h3><p>Open a phone overlay to message other Isotope players across servers and versions, and browse your screenshots.</p></div>
+      <div class="card"><div class="ico"></div><h3>Many versions</h3><p>One launcher for 1.8.9 through the newest release, with optional profiles for different setups.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Safety and fair play</h2>
+    <ul class="checks">
+      <li><b>Official Microsoft sign-in.</b> Players sign in through Microsoft's own login page. Isotope never sees or stores passwords.</li>
+      <li><b>Real accounts only.</b> Isotope checks that each player owns Minecraft: Java Edition before the game launches.</li>
+      <li><b>No cheats.</b> Isotope has no features that give an unfair advantage, and it respects server rules.</li>
+      <li><b>Your data stays on your PC.</b> Sign-ins are kept in the computer's own password store (Windows Credential Manager) and are only used to launch the game.</li>
+      <li><b>Invite only.</b> Isotope is shared privately with friends. It is not sold, and there is no public download.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Isotope Client</b> is a free, non-commercial fan project.</p>
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB.</p>
+  </footer>
+</div>
+</body>
+</html>
